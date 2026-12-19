@@ -1,0 +1,12 @@
+@{
+    ViewData["Title"] = "Пошук";
+}
+<h1>Пошук запитань</h1>
+<form asp-action="ShowSearchResults" method="post" class="col-md-8 my-4">
+    <label for="searchPhrase" class="form-label">Слово або частина запитання</label>
+    <div class="input-group">
+        <input id="searchPhrase" name="searchPhrase" class="form-control" placeholder="Наприклад, годинник" required />
+        <button class="btn btn-primary">Знайти</button>
+    </div>
+</form>
+<a asp-action="Index">До списку</a>

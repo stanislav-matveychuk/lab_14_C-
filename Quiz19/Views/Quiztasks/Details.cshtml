@@ -1,0 +1,11 @@
+@model Quiz19.Models.Quiztask
+@{
+    ViewData["Title"] = "Відповідь";
+}
+<p>Автор — @Model.Owner</p>
+<h1>@Model.QuizQuestion</h1>
+<div class="answer">
+    <h2>Відповідь</h2>
+    <p class="mb-0">@Model.QuizAnswer</p>
+</div>
+<a asp-action="Index">До списку</a>

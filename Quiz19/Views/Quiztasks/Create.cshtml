@@ -1,0 +1,40 @@
+@model Quiz19.Models.Quiztask
+
+@{
+    ViewData["Title"] = "Нове запитання";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+
+<hr />
+<div class="row">
+    <div class="col-md-8">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="mb-3">
+                <label asp-for="QuizQuestion" class="control-label"></label>
+                <input asp-for="QuizQuestion" class="form-control" />
+                <span asp-validation-for="QuizQuestion" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="QuizAnswer" class="control-label"></label>
+                <input asp-for="QuizAnswer" class="form-control" />
+                <span asp-validation-for="QuizAnswer" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <input type="submit" value="Зберегти" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">До списку</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+

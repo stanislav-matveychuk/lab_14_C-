@@ -1,0 +1,45 @@
+@model IEnumerable<Quiz19.Models.Quiztask>
+@{
+    ViewData["Title"] = "Вікторина";
+    var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <h1 class="m-0">Вікторина</h1>
+    <div>
+        <a class="btn btn-light" asp-action="ShowSearchForm">Пошук</a>
+        <a class="btn btn-primary" asp-action="Create">Додати запитання</a>
+    </div>
+</div>
+@if (ViewBag.SearchPhrase != null)
+{
+    <p>Результати за запитом «@ViewBag.SearchPhrase» · <a asp-action="Index">Усі запитання</a></p>
+}
+@if (!Model.Any())
+{
+    <p>Запитань не знайдено.</p>
+}
+else
+{
+    <table class="table align-middle">
+        <thead>
+            <tr><th>Запитання</th><th>Автор</th><th>Дії</th></tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.QuizQuestion</td>
+                <td>@item.Owner</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id">Відповідь</a>
+                    @if (userId != null && userId == item.OwnerId)
+                    {
+                        <a asp-action="Edit" asp-route-id="@item.Id">Редагувати</a>
+                        <a class="text-danger" asp-action="Delete" asp-route-id="@item.Id">Видалити</a>
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
